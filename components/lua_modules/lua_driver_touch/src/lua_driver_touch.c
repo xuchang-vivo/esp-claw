@@ -43,6 +43,18 @@
     .init_charge_volt = TOUCH_INIT_CHARGE_VOLT_DEFAULT, \
 }
 #elif SOC_TOUCH_SENSOR_VERSION == 3
+#ifndef TOUCH_SENSOR_V3_DEFAULT_SAMPLE_CONFIG2
+#define TOUCH_SENSOR_V3_DEFAULT_SAMPLE_CONFIG2(_div_num, coarse_freq_tune, fine_freq_tune, _rc_filter_cap) { \
+    .div_num = _div_num, \
+    .charge_times = 500, \
+    .rc_filter_res = 1, \
+    .rc_filter_cap = _rc_filter_cap, \
+    .low_drv = fine_freq_tune, \
+    .high_drv = coarse_freq_tune, \
+    .bias_volt = 5, \
+    .bypass_shield_output = false, \
+}
+#endif
 #define LUA_TOUCH_SAMPLE_CFG_DEFAULT() TOUCH_SENSOR_V3_DEFAULT_SAMPLE_CONFIG2(3, 29, 8, 3), \
                                        TOUCH_SENSOR_V3_DEFAULT_SAMPLE_CONFIG2(2, 88, 31, 7), \
                                        TOUCH_SENSOR_V3_DEFAULT_SAMPLE_CONFIG2(3, 10, 31, 7)

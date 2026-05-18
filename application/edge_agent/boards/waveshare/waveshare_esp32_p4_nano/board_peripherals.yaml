@@ -68,9 +68,20 @@ peripherals:
     type: ledc
     version: default
     config:
-      gpio_num: 20
+      gpio_num: 28
       speed_mode: LEDC_LOW_SPEED_MODE
       channel: 1
       timer_sel: 1
       duty: 0
       output_invert: true
+
+  # LCD SPI Configuration for ST7789
+  - name: spi_display
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        data0_io_num: 20
+        sclk_io_num: 21
+        max_transfer_sz: 115200  # 240 * 240 * 2 (full frame RGB565)

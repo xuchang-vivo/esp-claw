@@ -124,5 +124,6 @@ esp_err_t lcd_panel_factory_entry_t(esp_lcd_panel_io_handle_t io, const esp_lcd_
     esp_lcd_panel_reset(*ret_panel);
     esp_lcd_panel_init(*ret_panel);
 
+
     return ESP_OK;
 }
